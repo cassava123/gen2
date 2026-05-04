@@ -1,22 +1,24 @@
 export default function handler(req, res) {
   const { t, d, i, r } = req.query;
 
+  const redirectUrl = r && r.startsWith("http")
+    ? r
+    : "https://google.com"; // fallback aman
+
   res.setHeader("Content-Type", "text/html");
 
   res.send(`
   <!DOCTYPE html>
   <html>
   <head>
-    <meta property="og:title" content="${t || 'Cewek dekat kamu 😈'}">
-    <meta property="og:description" content="${d || 'Lagi online sekarang...'}">
+    <meta property="og:title" content="${t || 'Title'}">
+    <meta property="og:description" content="${d || 'Desc'}">
     <meta property="og:image" content="${i || 'https://via.placeholder.com/1200x630'}">
     <meta property="og:type" content="website">
 
-    <meta http-equiv="refresh" content="0; url=${r || 'https://google.com'}">
+    <meta http-equiv="refresh" content="0; url=${redirectUrl}">
   </head>
-  <body>
-  Redirecting...
-  </body>
+  <body>Redirecting...</body>
   </html>
   `);
 }
