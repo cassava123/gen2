@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CPA Link Generator</title>
+<style>
+body { font-family: Arial; background:#111; color:#fff; text-align:center; padding:40px;}
+input { width:80%; padding:10px; margin:10px; border-radius:8px; border:none;}
+button { padding:12px 20px; background:#00ff99; border:none; border-radius:8px; cursor:pointer;}
+#result { margin-top:20px; word-break:break-all; }
+</style>
+</head>
+<body>
+
+<h2>🔥 CPA Link Generator</h2>
+
+<input id="title" placeholder="Judul (og:title)">
+<input id="desc" placeholder="Deskripsi (og:description)">
+<input id="img" placeholder="Image URL (https://...)">
+<input id="redirect" placeholder="Link CPA tujuan">
+
+<br>
+<button onclick="generate()">Generate Link</button>
+
+<div id="result"></div>
+
+<script>
+function generate() {
+  let t = encodeURIComponent(document.getElementById('title').value);
+  let d = encodeURIComponent(document.getElementById('desc').value);
+  let i = encodeURIComponent(document.getElementById('img').value);
+  let r = encodeURIComponent(document.getElementById('redirect').value);
+
+  let base = window.location.origin + "/api/og";
+  let link = `${base}?t=${t}&d=${d}&i=${i}&r=${r}`;
+
+  document.getElementById('result').innerHTML =
+    `<p>Link kamu:</p><a href="${link}" target="_blank">${link}</a>`;
+}
+</script>
+
+</body>
+</html>

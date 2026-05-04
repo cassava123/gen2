@@ -1,0 +1,22 @@
+export default function handler(req, res) {
+  const { t, d, i, r } = req.query;
+
+  res.setHeader("Content-Type", "text/html");
+
+  res.send(`
+  <!DOCTYPE html>
+  <html>
+  <head>
+    <meta property="og:title" content="${t || 'Cewek dekat kamu 😈'}">
+    <meta property="og:description" content="${d || 'Lagi online sekarang...'}">
+    <meta property="og:image" content="${i || 'https://via.placeholder.com/1200x630'}">
+    <meta property="og:type" content="website">
+
+    <meta http-equiv="refresh" content="0; url=${r || 'https://google.com'}">
+  </head>
+  <body>
+  Redirecting...
+  </body>
+  </html>
+  `);
+}
